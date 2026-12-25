@@ -348,4 +348,4 @@ async function histCopy(manual){if(!isAdmin())return false;if(manual)toast("Copi
  fb=cfg;firebase.initializeApp(cfg);auth=firebase.auth();db=firebase.firestore();db.settings({experimentalForceLongPolling:true});
  db.enablePersistence({synchronizeTabs:true}).catch(()=>{});
  auth.onAuthStateChanged(async u=>{if(busy)return;if(!u){try{const m=await Promise.race([col("meta").doc("init").get(),new Promise((_,r)=>setTimeout(()=>r({code:"timeout"}),12000))]);needSetup=!m.exists}catch(e){return netErr(e)}}boot(u)});
-})();</script></body></html>
+})();</script><script src="verrou-pointage.js"></script></body></html>
